@@ -1,0 +1,89 @@
+{
+  "$source": "https://www.diagnostyka.pl (redirects to https://diag.pl/pacjent/), extracted 2026-12-03 with Playwright CLI",
+  "colors": {
+    "brand": {
+      "primary": "#C7431C",
+      "accent": "#F55E32",
+      "dark": "#004D44",
+      "darkAlt": "#07544B",
+      "heading": "#2D4B4F",
+      "error": "#C7431C",
+      "success": "#004D44"
+    },
+    "background": {
+      "default": "#FFFFFF",
+      "light": "#FBFBF8",
+      "mint": "#E6FBF7",
+      "mintMedium": "#CCF8F0",
+      "mintStrong": "#B3F4E8",
+      "mintAccent": "#9EF1E2",
+      "peach": "#FFD5CA",
+      "peachLight": "#FFF2EE",
+      "pink": "#FCE1F6",
+      "lime": "#FAFFF5",
+      "overlay": "rgba(255, 255, 255, 0.8)"
+    },
+    "text": {
+      "primary": "#262626",
+      "heading": "#2D4B4F",
+      "secondary": "#717177",
+      "muted": "#808080",
+      "link": "#C7431C",
+      "linkOnDark": "#FFAA94",
+      "onDark": "#FFFFFF"
+    },
+    "border": {
+      "default": "#E4E4E5",
+      "accent": "#C7431C"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": "\"Aspekta\", Arial, sans-serif"
+    },
+    "fontFiles": {
+      "400": "assets/fonts/aspektafont/Aspekta-400.woff2",
+      "600": "assets/fonts/aspektafont/Aspekta-600.woff2",
+      "800": "assets/fonts/aspektafont/Aspekta-800.woff2"
+    },
+    "fontWeights": { "regular": 400, "semibold": 600, "extrabold": 800 },
+    "fontSize": { "sm": "14px", "base": "14px", "md": "16px", "lg": "24px", "xl": "30px", "2xl": "33px" },
+    "lineHeight": { "sm": "22px", "lg": "32px", "xl": "40px", "2xl": "43px" }
+  },
+  "spacing": {
+    "1": "4px", "2": "8px", "3": "12px", "4": "16px",
+    "5": "20px", "6": "24px", "8": "32px", "12": "48px"
+  },
+  "borderRadius": {
+    "none": "0px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "24px",
+    "pill": "32px",
+    "xl": "48px",
+    "circle": "50%"
+  },
+  "shadow": {
+    "sm": "rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px"
+  },
+  "components": {
+    "button": {
+      "primary": { "backgroundColor": "#C7431C", "color": "#FFFFFF", "padding": "10px 24px", "height": "42px", "borderRadius": "32px", "fontSize": "16px", "fontWeight": 600 },
+      "secondary": { "backgroundColor": "#FFFFFF", "color": "#262626", "border": "2px solid #C7431C", "padding": "10px 24px", "height": "44px", "borderRadius": "32px", "fontSize": "16px", "fontWeight": 600 },
+      "secondarySmall": { "backgroundColor": "#FFFFFF", "color": "#262626", "border": "2px solid #C7431C", "padding": "8px 16px", "height": "38px", "borderRadius": "32px", "fontSize": "16px", "fontWeight": 600 },
+      "icon": { "backgroundColor": "#C7431C", "color": "#FFFFFF", "size": "64px", "padding": "8px", "borderRadius": "32px" },
+      "carouselArrow": { "backgroundColor": "transparent", "color": "#C7431C", "border": "1px solid #C7431C", "size": "36px", "borderRadius": "50%" }
+    },
+    "header": { "backgroundColor": "#FFFFFF", "color": "#262626", "itemHeight": "54px", "itemFontSize": "16px", "itemFontWeight": 600, "highlightColor": "#C7431C" },
+    "nav": { "color": "#262626", "highlightColor": "#C7431C", "fontSize": "16px", "fontWeight": 600 },
+    "promoBar": { "backgroundColor": "#004D44", "color": "#FFFFFF", "height": "56px", "padding": "16px", "fontSize": "14px" },
+    "search": { "backgroundColor": "#FFFFFF", "borderRadius": "32px", "inputPadding": "9px 24px", "fontSize": "16px", "buttonBackground": "#C7431C" },
+    "tile": {
+      "mint": { "backgroundColor": "#B3F4E8", "borderRadius": "24px", "padding": "16px" },
+      "dark": { "backgroundColor": "#004D44", "color": "#FFFFFF", "borderRadius": "24px", "padding": "16px" },
+      "pink": { "backgroundColor": "#FCE1F6", "borderRadius": "24px", "padding": "16px" }
+    },
+    "card": { "backgroundColor": "#E6FBF7", "borderRadius": "8px", "padding": "24px" },
+    "footerBottom": { "backgroundColor": "#004D44", "color": "#FFFFFF" }
+  }
+}
