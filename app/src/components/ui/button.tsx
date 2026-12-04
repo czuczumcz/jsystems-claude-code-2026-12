@@ -17,6 +17,11 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        // Brand pill buttons (design guidelines): 42px / 16px / 600, radius 32px.
+        brand:
+          "h-[42px] rounded-[32px] bg-[#C7431C] px-6 text-base font-semibold text-white hover:bg-[#C7431C]/90",
+        "brand-secondary":
+          "h-[42px] rounded-[32px] border-2 border-[#C7431C] bg-white px-6 text-base font-semibold text-[#262626] hover:bg-[#FFF2EE]",
       },
       size: {
         default:
