@@ -33,7 +33,7 @@ function interpretNoul(
   t: Thresholds["known_issue_match"],
   usedForRouting: boolean,
 ): InterpretedJudgment {
-  if ("refusal" in answer) {
+  if (answer.type === "refusal") {
     return { question, value: "refusal", probability: null, threshold: t.yesAt, meetsThreshold: false, usedForRouting };
   }
   const p = answer.noul;
@@ -47,7 +47,7 @@ function interpretChoice(
   answer: JevAnswers["recommended_decision"] | JevAnswers["next_step"],
   minTop: number,
 ): InterpretedJudgment {
-  if ("refusal" in answer) {
+  if (answer.type === "refusal") {
     return { question, value: "refusal", probability: null, threshold: minTop, meetsThreshold: false, usedForRouting: true };
   }
   const probs = answer.probabilities as Record<string, number>;

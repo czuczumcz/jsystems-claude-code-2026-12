@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CASE_TYPES,
@@ -114,7 +116,7 @@ describe("AI and data-part schemas", () => {
   it("JevAnswersSchema accepts noul/choice/refusal and rejects invalid shapes", () => {
     const ok = {
       known_issue_match: { noul: 0.8 },
-      user_caused_damage: { refusal: "insufficient information" },
+      user_caused_damage: { type: "refusal" },
       recommended_decision: { choice: "accept", probabilities: { reject: 0.1, partial_refund: 0.1, accept: 0.8 }, confidence: 0.8 },
       next_step: {
         choice: "send_to_human",
@@ -123,6 +125,15 @@ describe("AI and data-part schemas", () => {
       },
     };
     expect(JevAnswersSchema.safeParse(ok).success).toBe(true);
+    // Real capture (T09, tests/fixtures/recordings/jev-complaint-ok.json): every answer carries `type`.
+    const recording = JSON.parse(
+      readFileSync(path.join(process.cwd(), "tests/fixtures/recordings/jev-complaint-ok.json"), "utf8"),
+    ) as { body: { answers: unknown } };
+    expect(JevAnswersSchema.safeParse(recording.body.answers).success).toBe(true);
+    // A refusal must say `type: "refusal"`; an untyped object is not a refusal.
+    expect(JevAnswersSchema.safeParse({ ...ok, user_caused_damage: { refusal: "x" } }).success).toBe(false);
+    // `type` must agree with the answer shape.
+    expect(JevAnswersSchema.safeParse({ ...ok, known_issue_match: { type: "choice", noul: 0.5 } }).success).toBe(false);
     expect(JevAnswersSchema.safeParse({ ...ok, known_issue_match: { noul: 1.2 } }).success).toBe(false);
     const missing: Record<string, unknown> = { ...ok };
     delete missing.next_step;

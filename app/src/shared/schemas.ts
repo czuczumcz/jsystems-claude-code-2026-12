@@ -245,12 +245,16 @@ export type ImageAnalysis = z.infer<typeof ImageAnalysisSchema>;
 // Jev (ADR-002 §2, §4.3–4.4)
 // ---------------------------------------------------------------------------
 
-const refusal = z.object({ refusal: z.string() }).strict();
-const noul = z.object({ noul: probability }).passthrough();
+// Answer shapes confirmed by the first real capture (T09, gate G1): every answer carries `type`;
+// a refusal is `{ type: "refusal" }` with no value. `type` stays optional on noul/choice for tolerance.
+const refusal = z.object({ type: z.literal("refusal") }).passthrough();
+const noul = z.object({ type: z.literal("noul").optional(), noul: probability, confidence: probability.optional() }).passthrough();
 
 function choiceAnswer<const T extends readonly [string, ...string[]]>(options: T) {
   const probs = z.object(Object.fromEntries(options.map((o) => [o, probability])) as Record<T[number], typeof probability>);
-  return z.object({ choice: z.enum(options), probabilities: probs, confidence: probability.optional() }).passthrough();
+  return z
+    .object({ type: z.literal("choice").optional(), choice: z.enum(options), probabilities: probs, confidence: probability.optional() })
+    .passthrough();
 }
 
 export const NoulAnswerSchema = z.union([noul, refusal]);

@@ -65,8 +65,8 @@ export function jev(
   const spread = <T extends string>(opts: readonly T[], pick: T, p: number) =>
     Object.fromEntries(opts.map((x) => [x, x === pick ? p : (1 - p) / (opts.length - 1)])) as Record<T, number>;
   return {
-    known_issue_match: o.kim === "refusal" ? { refusal: "n/a" } : { noul: o.kim ?? 0.1 },
-    user_caused_damage: o.ucd === "refusal" ? { refusal: "n/a" } : { noul: o.ucd ?? 0.1 },
+    known_issue_match: o.kim === "refusal" ? { type: "refusal" } : { type: "noul", noul: o.kim ?? 0.1 },
+    user_caused_damage: o.ucd === "refusal" ? { type: "refusal" } : { type: "noul", noul: o.ucd ?? 0.1 },
     recommended_decision: {
       choice: dec,
       probabilities: spread(["reject", "partial_refund", "accept"] as const, dec, decP),

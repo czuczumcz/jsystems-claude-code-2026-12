@@ -46,6 +46,7 @@ Facts verified on 2026-12-03:
   - `noul`: `{ noul: P(yes) }`;
   - `choice`: `{ choice, probabilities, confidence }`;
   - possible `refusal` answers.
+- **Confirmed by the first real capture on 2026-12-04 (T09, gate G1):** every answer carries a `type` key (`noul`, `choice`, `refusal`); a refusal is `{ "type": "refusal" }` with no value; noul may add an optional `confidence`. A `choice` question has no `options` array: its options are the keys of `criteria`, sent in safest-first order. With a BYOK key `usage.cost` is 0 and the real cost is `usage.cost_details.upstream_inference_cost`. No `retry-after` or rate-limit headers appear on a 200 response. Recording: `app/tests/fixtures/recordings/jev-complaint-ok.json`.
 - **Behaviour:**
   - Questions in one request are answered independently.
   - There is no seed. Probabilities vary slightly between runs.

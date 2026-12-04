@@ -96,9 +96,10 @@ describe("buildJevRequest (ADR-002 §4.2–4.3, TAC-002-02)", () => {
     const dec = questions.recommended_decision;
     const next = questions.next_step;
     if (dec.type !== "choice" || next.type !== "choice") throw new Error("choice expected");
-    expect(dec.options).toEqual(["reject", "partial_refund", "accept"]);
+    // Decisions API: choice options are the KEYS of `criteria` (no `options` array; confirmed at G1).
+    expect(Object.keys(dec)).toEqual(["type", "instructions", "criteria"]);
+    expect(Object.keys(next)).toEqual(["type", "instructions", "criteria"]);
     expect(Object.keys(dec.criteria)).toEqual(["reject", "partial_refund", "accept"]);
-    expect(next.options).toEqual(["send_to_human", "ask_customer", "decide_automatically"]);
     expect(Object.keys(next.criteria)).toEqual(["send_to_human", "ask_customer", "decide_automatically"]);
     expect(Object.keys(questions.known_issue_match.criteria)).toEqual(["true", "false"]);
     for (const q of Object.values(questions)) expect(q.instructions.length).toBeGreaterThan(10);

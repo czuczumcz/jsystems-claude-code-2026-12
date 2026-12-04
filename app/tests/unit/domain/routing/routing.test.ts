@@ -51,7 +51,7 @@ describe("applyThresholds (ADR-002 §3.4, §8 Thresholds)", () => {
   });
 
   it("refusals on choice questions also fail", () => {
-    const answers = { ...jev(), recommended_decision: { refusal: "x" }, next_step: { refusal: "y" } };
+    const answers = { ...jev(), recommended_decision: { type: "refusal" as const }, next_step: { type: "refusal" as const } };
     const r = applyThresholds(answers, THRESHOLDS, rules());
     expect(r.lowConfidenceReasons.map((x) => x.code)).toEqual([
       "LOW_CONFIDENCE:recommended_decision",

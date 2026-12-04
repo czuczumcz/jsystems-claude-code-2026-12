@@ -7,8 +7,8 @@ import { JEV_DECISION_OPTIONS, JEV_NEXT_STEP_OPTIONS } from "@/shared";
 /**
  * Jev request builder (ADR-002 §3.8, §4.2–4.3).
  *
- * PROVISIONAL: the exact question field names (`type`, `instructions`, `criteria`, `options`) follow
- * ADR-002 §2 as documented; they are confirmed or amended by the first real capture in T09 (gate G1).
+ * Question shape confirmed at gate G1 (T09 capture + Decisions API reference): `{ type, instructions, criteria }`;
+ * for `choice` the options are the keys of `criteria`, in safest-first insertion order.
  *
  * The state carries facts only: no dates, no day/month counts, no prices, no customer names or IDs (AC-25).
  * Only `customer_report_untrusted` may carry customer text.
@@ -27,7 +27,7 @@ export type JevQuestionsFile = z.infer<typeof QuestionFileSchema>;
 
 export type JevQuestionDef =
   | { type: "noul"; instructions: string; criteria: Record<string, string> }
-  | { type: "choice"; instructions: string; options: string[]; criteria: Record<string, string> };
+  | { type: "choice"; instructions: string; criteria: Record<string, string> };
 
 export interface JevRequest {
   model: string;
@@ -106,7 +106,7 @@ function choiceDef(
     if (c === undefined) throw new Error(`Missing criterion for option ${o}`);
     criteria[o] = c;
   }
-  return { type: "choice", instructions: raw.instructions, options: [...options], criteria };
+  return { type: "choice", instructions: raw.instructions, criteria };
 }
 
 function noulDef(raw: { instructions: string; criteria: Record<string, string> }): Extract<JevQuestionDef, { type: "noul" }> {
