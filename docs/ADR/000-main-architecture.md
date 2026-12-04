@@ -78,7 +78,7 @@ The Next.js project root is the existing `app/` folder of the repository. Next's
 | `app/prompts/` | Versioned prompt files (Markdown) |
 | `app/data/` | **Gitignored.** `lab.db`, `app.db`, `uploads/` |
 | `app/tests/` | `unit/`, `integration/`, `e2e/`, `fixtures/recordings/` |
-| `docs/policies/` | `returns-policy.md`, `complaints-policy.md` (to be written before implementation; PRD §8) |
+| `docs/policies/` | `returns-policy.md`, `complaints-policy.md` (rule IDs ZW-n, RK-n, OG-n; PRD §8) |
 | `eval/` | `cases.jsonl`; `reports/` (gitignored run output) |
 | `course-materials/exercise-data/` | Source CSVs, `schema.sql`, `load-sqlite.mjs`, `kb/*.md`. Read-only inputs, never modified |
 

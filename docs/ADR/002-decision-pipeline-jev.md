@@ -105,16 +105,27 @@ Default per-step timeouts (configurable):
 
 **Effective purchase date:** the order date when an order is loaded, otherwise the form date (AC-21).
 
-**Hard rules** (code IDs map to policy IDs; the exact policy IDs are fixed when `docs/policies/*.md` are written):
+**Hard rules.** Each code ID maps to a rule ID in `docs/policies/returns-policy.md` (`ZW-n`), `docs/policies/complaints-policy.md` (`RK-n`), or the shared rules in both files (`OG-n`). The first message cites the policy ID:
 
-| Code ID | Condition | Effect |
-|---|---|---|
-| `HR_RETURN_WINDOW` | type = return and days since purchase > 14 | decision forced to `reject` |
-| `HR_WARRANTY` | type = complaint and business date > purchase + 24 months | decision forced to `reject` |
-| `HR_ORDER_STATUS` | order status `cancelled` or `pending` | decision forced to `reject`; routing `human` |
-| `HR_NO_ORDER` | no order number given | routing `human` |
-| `HR_UNCOVERED_REASON` | reason `damaged in transport` or `wrong item delivered` | routing `human` |
-| `HR_PRODUCT_NOT_IN_ORDER` | order loaded but product not among its items (defensive; the UI picks from items) | routing `human` |
+| Code ID | Policy ID | Condition | Effect |
+|---|---|---|---|
+| `HR_RETURN_WINDOW` | ZW-1, ZW-5 | type = return and days since purchase > 14 | decision forced to `reject` |
+| `HR_WARRANTY` | RK-1 | type = complaint and business date > purchase + 24 months | decision forced to `reject` |
+| `HR_ORDER_STATUS` | OG-1 | order status `cancelled` or `pending` | decision forced to `reject`; routing `human` |
+| `HR_NO_ORDER` | OG-1 | no order number given | routing `human` |
+| `HR_UNCOVERED_REASON` | ZW-7 / RK-8 | reason `wrong item delivered` (return) or `damaged in transport` (complaint) | routing `human` |
+| `HR_PRODUCT_NOT_IN_ORDER` | OG-2 | order loaded but product not among its items (defensive; the UI picks from items) | routing `human` |
+
+Non-hard routing reasons map to policy IDs too:
+
+| Routing reason | Policy ID |
+|---|---|
+| mismatch | OG-2 |
+| injection | OG-3 |
+| partial refund | ZW-6 |
+| `BATCH_UNVERIFIED` | RK-6 |
+
+`kb-metadata.json` verdicts map as follows: `qualifies` → RK-4, `excludes` → RK-5.
 
 `HR_RETURN_WINDOW` applies to returns and `HR_WARRANTY` applies to complaints. A return outside the window may still be within warranty. The agent then mentions the complaint path (PRD 4.3).
 

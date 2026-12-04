@@ -266,10 +266,10 @@ Run in PowerShell 7 from the repository root. Verify every flag with `npx create
 
 ### D-004-3 Progress shown on the case screen
 **Status:** Accepted · **Date:** 2026-12-03
-**Context:** PRD §9.1 says the form is replaced by a progress view. With D-000-2 the pipeline runs after navigation.
+**Context:** With D-000-2 the pipeline runs after navigation to the case screen. PRD §9.1 and §9.2 were updated on 2026-12-04 to match.
 **Decision:** The progress block appears as the first element of the case chat (`data-progress`) and becomes part of the first assistant message. The four steps and their states are as the PRD describes.
 **Rejected alternatives:** Keep the user on the form page until the analysis ends: contradicts the create-then-stream decision.
-**Consequences:** (+) progress and result share one screen. (−) A small deviation from the PRD wording; update PRD §9.1 when the PRD is next revised.
+**Consequences:** (+) progress and result share one screen. (−) The user waits on the case screen, not on the form.
 **Review trigger:** UX feedback during manual QA.
 
 ---
