@@ -1,8 +1,9 @@
 # PRD prompt: Moduł Analityczny SQL dla aplikacji kursowej
 
-> UWAGA: to opcjonalny przyklad-zalazek, jak PRD-electronics-returns-complains-app.md.
-> NIE nadpisuje decyzji grupy - rozszerza aplikacje zbudowana w dniu 1-2 o backend z danymi,
-> SQL i analize danych. Zaprojektowany dla grup, ktore na co dzien pracuja z bazami danych
+> Przykładowy brief: symuluje opis funkcjonalności aplikacji od klienta albo nasz własny pomysł na aplikację. Wklej go do `/write-prd`.
+>
+> Rozszerza aplikację z [PRD-electronics-returns-complains-app.md](PRD-electronics-returns-complains-app.md) o backend z danymi,
+> SQL i analizę danych. Dla grup, które na co dzień pracują z bazami danych
 > (Postgres, Oracle, MS SQL Server), Pandas, Spark czy Elasticsearch, a nie z web-devem.
 >
 > **Jak uzyc:** uruchom skill `write-prd` i wklej ponizszy prompt jako opis produktu

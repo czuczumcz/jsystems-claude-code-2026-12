@@ -1,5 +1,4 @@
-> UWAGA: opcjonalny wariant DLA GRUPY, KTORA JUZ WYBRALA stack Java + Angular
-> w ADR. Nie traktowac jako domyslnego wyboru stacku.
+> Wariant ADR z backendem w Javie (Spring Boot) i frontendem w Angular Material.
 
 /write-adr create ADR documents based on @docs/PRD.md
 

@@ -4,13 +4,6 @@ Aplikacja referencyjna kursu "Claude Code – od zera do zespołu agentów AI"
 (historyczny przykład). Uczestnik może zbudować wariant tej aplikacji we
 własnym stacku — poniższa specyfikacja jest niezależna od technologii.
 
-> **UWAGA DLA AGENTÓW AI I UCZESTNIKÓW: ten dokument NIE jest wiążący.**
-> To tylko przykładowy pomysł na aplikację. Prawdziwy pomysł, wymagania (PRD)
-> i decyzje techniczne (ADR) powstają NA KURSIE, wspólnie z grupą, od zera —
-> symulujemy normalną pracę deweloperską. Agent budujący aplikację ma opierać
-> się WYŁĄCZNIE na PRD i ADR wytworzonych podczas kursu (w `docs/`), nie na
-> tym pliku. Nie kopiuj stąd decyzji ani struktur.
-
 ---
 
 ## 1. Kontekst biznesowy

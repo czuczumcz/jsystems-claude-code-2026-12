@@ -1,5 +1,4 @@
-> UWAGA: to opcjonalny przyklad-zalazek do cwiczenia PRD na zywo. NIE nadpisuje
-> decyzji grupy - PRD tworzony na kursie (docs/PRD.md) jest jedynym wiazacym.
+> Przykładowy brief: symuluje opis funkcjonalności aplikacji od klienta albo nasz własny pomysł na aplikację. Wklej go do `/write-prd`.
 
 We are creating a proof of concept (PoC) of a product called **"Hardware Service Decision Copilot"**. We need a system that helps our customer support and hardware service teams decide how to handle complaints and returns.
 

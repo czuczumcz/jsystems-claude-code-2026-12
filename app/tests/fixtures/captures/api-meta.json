@@ -1,0 +1,104 @@
+{
+  "capturedAt": "2026-12-04T11:06:26.116Z",
+  "target": "http://localhost:3000 (npm run dev, next 16.5.0)",
+  "service": "Decision Copilot T14 route handlers (base commit 7440b82)",
+  "request": {
+    "method": "GET",
+    "path": "/api/meta"
+  },
+  "status": 200,
+  "headers": {
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "cache-control": "no-store",
+    "content-type": "application/json",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  },
+  "body": {
+    "businessDate": "2026-07-01",
+    "caseTypes": [
+      {
+        "value": "complaint",
+        "label": "Reklamacja"
+      },
+      {
+        "value": "return",
+        "label": "Zwrot"
+      }
+    ],
+    "categories": [
+      {
+        "value": "laptop",
+        "label": "Laptop"
+      },
+      {
+        "value": "monitor",
+        "label": "Monitor"
+      },
+      {
+        "value": "router",
+        "label": "Router"
+      },
+      {
+        "value": "smartphone",
+        "label": "Smartfon"
+      },
+      {
+        "value": "headphones",
+        "label": "Słuchawki"
+      },
+      {
+        "value": "smartwatch",
+        "label": "Smartwatch"
+      },
+      {
+        "value": "tablet",
+        "label": "Tablet"
+      }
+    ],
+    "reasonsByType": {
+      "complaint": [
+        {
+          "value": "battery issue",
+          "label": "Problem z baterią"
+        },
+        {
+          "value": "connectivity issues",
+          "label": "Problemy z łącznością"
+        },
+        {
+          "value": "damaged in transport",
+          "label": "Uszkodzenie w transporcie"
+        },
+        {
+          "value": "manufacturing defect",
+          "label": "Wada fabryczna"
+        },
+        {
+          "value": "performance issues",
+          "label": "Problemy z wydajnością"
+        },
+        {
+          "value": "screen defect",
+          "label": "Wada ekranu"
+        }
+      ],
+      "return": [
+        {
+          "value": "changed mind",
+          "label": "Zmiana decyzji"
+        },
+        {
+          "value": "does not meet expectations",
+          "label": "Nie spełnia oczekiwań"
+        },
+        {
+          "value": "wrong item delivered",
+          "label": "Dostarczono niewłaściwy towar"
+        }
+      ]
+    },
+    "enableAnalytics": false
+  }
+}

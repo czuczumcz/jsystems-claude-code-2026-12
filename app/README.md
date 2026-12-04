@@ -1,50 +1,53 @@
-# App
+# Hardware Service Decision Copilot - app
 
-This folder will contain the application built during the course.
+Next.js 16 (App Router, TypeScript strict, Tailwind v4, ESLint, `src/` layout, npm) scaffolded with `create-next-app@16`. Architecture: `../docs/ADR/000-main-architecture.md`, frontend: `../docs/ADR/004-frontend.md`.
 
-## How to start
+## Commands
 
-The app is scaffolded live during the course through a structured process:
+Run from this folder (`app/`):
 
-1. **Research** — use agents to research and validate the project idea
-2. **PRD** — generate a Product Requirements Document (`../docs/PRD.md`)
-3. **ADR** — generate Architecture Decision Records (`../docs/ADR/`) to choose the tech stack
-4. **Scaffold** — use the chosen boilerplate (`create-next-app`, AI SDK starter, Mastra, etc.)
-5. **Implement** — build features with agents using TDD
+```powershell
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
+npx tsc --noEmit
+```
 
-## Checklist
+Stack-specific agent rules live in `AGENTS.md`. Never commit `.env*` files; credentials stay server-side.
 
-Use this checklist during scaffolding. Some items are provided by the boilerplate (e.g. `create-next-app` ships `tsconfig.json`, ESLint config). Others you add explicitly.
+## Course checklist
+
+Original course checklist, ticked only for items completed by scaffold task T01.
 
 ### Project setup
-- [ ] Choose framework (Next.js, Express+Vite, Mastra, other) — record in ADR
-- [ ] Initialize project (e.g. `npx create-next-app@latest` or equivalent)
-- [ ] TypeScript config (`tsconfig.json`)
-- [ ] Package manager chosen (npm / pnpm / bun)
+- [x] Choose framework (Next.js, Express+Vite, Mastra, other) — record in ADR
+- [x] Initialize project (e.g. `npx create-next-app@latest` or equivalent)
+- [x] TypeScript config (`tsconfig.json`)
+- [x] Package manager chosen (npm / pnpm / bun)
 
 ### Code quality
-- [ ] ESLint config (`eslint.config.js`)
+- [x] ESLint config (`eslint.config.js`)
 - [ ] Prettier config (`.prettierrc`, `.prettierignore`)
 - [ ] `.editorconfig` (optional but recommended)
 
 ### Testing
-- [ ] Unit/integration test runner (Vitest / Jest)
-- [ ] E2E test runner (Playwright)
+- [ ] Unit/integration test runner (Vitest / Jest) — packages installed, config in T02
+- [ ] E2E test runner (Playwright) — packages installed, config in T02
 - [ ] Test setup file (e.g. `test-setup.ts` with Testing Library matchers)
 
 ### Environment
 - [ ] `.env.example` with required env vars (API keys, ports)
 - [ ] `.env` created locally (gitignored)
-- [ ] `.gitignore` (node_modules, .env, build output, etc.)
+- [x] `.gitignore` (node_modules, .env, build output, etc.)
 
 ### AI integration
-- [ ] Vercel AI SDK (`ai` package) or equivalent
+- [x] Vercel AI SDK (`ai` package) or equivalent
 - [ ] API route / endpoint for chat
 - [ ] Model configuration (provider, model name, API key from env)
 
 ### Design
 - [ ] Design tokens (`../assets/design-tokens.json`)
-- [ ] Tailwind CSS or equivalent
+- [x] Tailwind CSS or equivalent
 - [ ] Logo and favicon (`../assets/`)
 - [ ] Design system doc (`../docs/design-guidelines.md`)
 

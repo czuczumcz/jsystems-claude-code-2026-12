@@ -1,0 +1,35 @@
+{
+  "capturedAt": "2026-12-04T11:24:23.674Z",
+  "target": "http://localhost:3000 (npm run dev, next 16.5.0)",
+  "service": "Decision Copilot T14 route handlers (base commit 7440b82)",
+  "request": {
+    "method": "POST",
+    "path": "/api/cases",
+    "contentType": "multipart/form-data",
+    "fields": {
+      "caseType": "complaint",
+      "orderId": "3164",
+      "productId": "1",
+      "category": "laptop",
+      "modelName": "Nexon X15",
+      "purchaseDate": "2025-10-11",
+      "reasonCategory": "battery issue",
+      "description": "Bateria rozładowuje się po około 2 godzinach pracy.",
+      "image": "assets/example-images/laptop-1.png",
+      "submissionId": "<uuid>"
+    }
+  },
+  "status": 201,
+  "headers": {
+    "cache-control": "no-store",
+    "connection": "keep-alive",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
+  },
+  "body": {
+    "caseId": "21889d72-cd29-455c-99af-4f93c2049c48"
+  }
+}

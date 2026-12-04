@@ -30,7 +30,8 @@ Java/H2: patrz `load-h2.sql`. Inne bazy (Postgres/Oracle/MSSQL): wykonaj `schema
 prostu poproś agenta: "load the CSVs from this folder into my local Postgres, adapt schema.sql".
 
 Ćwiczenia, które korzystają z tych danych: `../Prompt examples/Data-work-agent-exercises-SQL-Pandas-Spark.md`
-oraz moduł analityczny aplikacji: `../Prompt examples/PRD-analytics-SQL-module-returns-app.md`.
+moduł analityczny aplikacji: `../Prompt examples/PRD-analytics-SQL-module-returns-app.md`
+oraz wariant całej aplikacji z danymi i modelem decyzyjnym Jev: `../Prompt examples/PRD-electronics-returns-jev-sql-app.md`.
 
 ## Baza wiedzy `kb/` + wektory (sqlite-vec)
 
