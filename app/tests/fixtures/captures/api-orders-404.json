@@ -1,0 +1,24 @@
+{
+  "capturedAt": "2026-12-04T11:06:26.116Z",
+  "target": "http://localhost:3000 (npm run dev, next 16.5.0)",
+  "service": "Decision Copilot T14 route handlers (base commit 7440b82)",
+  "request": {
+    "method": "GET",
+    "path": "/api/orders/999999"
+  },
+  "status": 404,
+  "headers": {
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "cache-control": "no-store",
+    "content-type": "application/json",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  },
+  "body": {
+    "error": {
+      "code": "ORDER_NOT_FOUND",
+      "message": "Nie znaleziono zamówienia o numerze 999999"
+    }
+  }
+}

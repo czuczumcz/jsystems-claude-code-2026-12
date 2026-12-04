@@ -1,0 +1,51 @@
+{
+  "capturedAt": "2026-12-04T11:06:26.116Z",
+  "target": "http://localhost:3000 (npm run dev, next 16.5.0)",
+  "service": "Decision Copilot T14 route handlers (base commit 7440b82)",
+  "request": {
+    "method": "GET",
+    "path": "/api/orders/4868"
+  },
+  "status": 200,
+  "headers": {
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "cache-control": "no-store",
+    "content-type": "application/json",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  },
+  "body": {
+    "order": {
+      "orderId": 4868,
+      "orderDate": "2026-06-20",
+      "status": "completed",
+      "customerId": 602,
+      "items": [
+        {
+          "productId": 6,
+          "name": "Pixelon P9 Lite",
+          "category": "smartphone",
+          "quantity": 1
+        }
+      ]
+    },
+    "customerHistory": {
+      "priorComplaints": 0,
+      "priorReturns": 1,
+      "reasonCategories": [
+        "wrong item delivered"
+      ],
+      "rows": [
+        {
+          "source": "history",
+          "type": "return",
+          "reasonCategory": "wrong item delivered",
+          "createdAt": "2026-04-09",
+          "productName": "Velar Plus 5",
+          "decision": "reject"
+        }
+      ]
+    }
+  }
+}

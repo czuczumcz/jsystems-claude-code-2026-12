@@ -1,0 +1,52 @@
+{
+  "capturedAt": "2026-12-04T11:06:26.116Z",
+  "target": "http://localhost:3000 (npm run dev, next 16.5.0)",
+  "service": "Decision Copilot T14 route handlers (base commit 7440b82)",
+  "request": {
+    "method": "GET",
+    "path": "/api/cases/{id}"
+  },
+  "status": 200,
+  "headers": {
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "cache-control": "no-store",
+    "content-type": "application/json",
+    "connection": "keep-alive",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked"
+  },
+  "body": {
+    "id": "9014b9d6-b8d2-492d-a9a8-53829ed59b0a",
+    "createdAt": "2026-12-04T11:05:57.331Z",
+    "businessDate": "2026-07-01",
+    "analysisStatus": "pending",
+    "form": {
+      "caseType": "complaint",
+      "orderId": 3164,
+      "productId": 1,
+      "customerId": 277,
+      "category": "laptop",
+      "modelName": "Nexon X15",
+      "formPurchaseDate": "2025-10-11",
+      "effectivePurchaseDate": "2025-10-11",
+      "reasonCategory": "battery issue",
+      "description": "Bateria roz�adowuje si� po oko�o 2 godzinach pracy."
+    },
+    "image": {
+      "width": 1512,
+      "height": 1568,
+      "bytes": 238433,
+      "originalType": "jpeg"
+    },
+    "warnings": [],
+    "steps": [],
+    "ruleResults": null,
+    "imageAnalysis": null,
+    "jev": null,
+    "currentProposal": null,
+    "proposalId": null,
+    "proposalCount": 0,
+    "finalDecision": null,
+    "messages": []
+  }
+}
