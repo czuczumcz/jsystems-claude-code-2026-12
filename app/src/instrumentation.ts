@@ -42,32 +42,11 @@ export function runStartupChecks(env: Env, deps: StartupDeps): AppConfig {
 }
 
 export async function register(): Promise<void> {
-  if (process.env.NEXT_RUNTIME !== "nodejs") return;
   // `next build` collects page data without serving requests: no lock, no key needed.
   if (process.env.NEXT_PHASE === "phase-production-build") return;
-
-  const [{ mkdirSync, writeFileSync, rmSync }, path, { loadConfig }] = await Promise.all([
-    import("node:fs"),
-    import("node:path"),
-    import("@/server/config"),
-  ]);
-  runStartupChecks(process.env, {
-    loadConfig: (env) => loadConfig(env),
-    joinPath: (...parts) => path.join(...parts),
-    ensureDir: (dir) => void mkdirSync(dir, { recursive: true }),
-    writeLock: (lockPath, content) => writeFileSync(lockPath, content),
-    removeLock: (lockPath) => rmSync(lockPath, { force: true }),
-    onExit: (cb) => {
-      process.once("exit", cb);
-      for (const signal of ["SIGINT", "SIGTERM"] as const) {
-        process.once(signal, () => {
-          cb();
-          // keep the default behavior when nobody else handles the signal
-          if (process.listenerCount(signal) === 0) process.exit(0);
-        });
-      }
-    },
-    log: (message) => console.log(message),
-    pid: process.pid,
-  });
+  // Node-only registration lives in its own module so the Edge bundle never compiles Node APIs (Next docs pattern).
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { registerNode } = await import("./instrumentation-node");
+    await registerNode();
+  }
 }
