@@ -11,8 +11,7 @@ const capture = (name: string) => JSON.parse(readFileSync(`tests/fixtures/captur
 const order4868 = capture("api-orders-4868");
 const order404 = capture("api-orders-404");
 const casePost = capture("api-cases-post");
-// The POST capture recorded status 100 (curl "Expect: 100-continue"); the real response line is 201 Created.
-const POST_STATUS = 201;
+const POST_STATUS = casePost.status;
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });

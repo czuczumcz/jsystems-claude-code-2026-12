@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-04T11:06:26.116Z",
+  "capturedAt": "2026-12-04T11:24:23.674Z",
   "target": "http://localhost:3000 (npm run dev, next 16.5.0)",
   "service": "Decision Copilot T14 route handlers (base commit 7440b82)",
   "request": {
@@ -19,17 +19,17 @@
       "submissionId": "<uuid>"
     }
   },
-  "status": 100,
+  "status": 201,
   "headers": {
-    "http/1.1 201 create": "HTTP/1.1 201 Created",
-    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
     "cache-control": "no-store",
-    "content-type": "application/json",
     "connection": "keep-alive",
+    "content-encoding": "gzip",
+    "content-type": "application/json",
     "keep-alive": "timeout=5",
-    "transfer-encoding": "chunked"
+    "transfer-encoding": "chunked",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding"
   },
   "body": {
-    "caseId": "9014b9d6-b8d2-492d-a9a8-53829ed59b0a"
+    "caseId": "21889d72-cd29-455c-99af-4f93c2049c48"
   }
 }
