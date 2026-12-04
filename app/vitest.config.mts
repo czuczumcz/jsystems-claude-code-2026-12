@@ -14,6 +14,7 @@ export default defineConfig({
   },
   test: {
     passWithNoTests: true,
+    globalSetup: ["./tests/global-setup.ts"],
     projects: [
       {
         extends: true,
