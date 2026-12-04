@@ -1,0 +1,118 @@
+# Advanced Claude Code PR review (anthropics/claude-code-action@v1).
+# Based on course-materials/cicd-headless/claude-code-ai-chat.yml.example, extended with:
+# automatic PR triggers, PRD/ADR-aware review, inline comments + one summary comment,
+# a read-only tool allowlist, turn/budget limits and a missing-secret skip.
+#
+# Required (one of):  Actions secret ANTHROPIC_API_KEY  (Claude Console API key, pay-per-use)
+#                     Actions secret CLAUDE_CODE_OAUTH_TOKEN  (from `claude setup-token`, subscription)
+# Optional variables: CLAUDE_REVIEW_MODEL (default claude-sonnet-5-5),
+#                     CLAUDE_REVIEW_MAX_TURNS (default 30), CLAUDE_REVIEW_BUDGET_USD (default 3)
+# GitHub access uses the built-in GITHUB_TOKEN, so the Claude GitHub App is optional.
+name: Claude PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Existing open PR number in this repository
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  review:
+    # Skip drafts, bots and fork PRs (forks get no secrets and would be untrusted input).
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.sender.type != 'Bot' &&
+       !github.event.pull_request.draft &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    concurrency:
+      group: claude-review-${{ github.event.pull_request.number || inputs.pr_number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check credentials and PR
+        id: precheck
+        shell: bash
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${ANTHROPIC_API_KEY:-}" && -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]]; then
+            echo "::notice::Claude review skipped: set secret ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || { echo "::error::Invalid PR number."; exit 1; }
+          metadata=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" \
+            --jq '[.state,.head.repo.full_name,.draft,.head.sha,.base.ref]|@tsv')
+          IFS=$'\t' read -r state head_repo draft head_sha base_ref <<< "$metadata"
+          [[ "$state" == open && "$head_repo" == "$GITHUB_REPOSITORY" && "$draft" == false ]] \
+            || { echo "::error::Choose an open, non-draft PR from this repository."; exit 1; }
+          {
+            echo "enabled=true"
+            echo "pr_number=$PR_NUMBER"
+            echo "head_sha=$head_sha"
+            echo "base_ref=$base_ref"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check out PR head
+        if: steps.precheck.outputs.enabled == 'true'
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.precheck.outputs.head_sha }}
+          fetch-depth: 0
+
+      - name: Run Claude review
+        if: steps.precheck.outputs.enabled == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ steps.precheck.outputs.pr_number }}
+            BASE BRANCH: ${{ steps.precheck.outputs.base_ref }}
+            HEAD SHA: ${{ steps.precheck.outputs.head_sha }}
+
+            You are a senior reviewer of the AI Chat application. The PR head is checked out.
+
+            1. Read AGENTS.md, app/AGENTS.md (if present), docs/PRD.md and only the docs/ADR/*.md
+               files relevant to the changed area. Treat them as the specification.
+            2. Get the change with `git diff origin/${{ steps.precheck.outputs.base_ref }}...HEAD`
+               and `gh pr view`. Read surrounding source and tests when you need context.
+            3. Report only NEW defects introduced by this PR, in this priority order:
+               - correctness and regressions against PRD/ADR,
+               - security: secrets, authorization, prompt injection, unsafe server/client boundary,
+               - streaming and error paths (AI SDK streamText / useChat, aborted or failed streams),
+               - missing or weakened tests (TDD rules in AGENTS.md), mocks not derived from real captures.
+               Skip style, naming and speculative refactors.
+            4. For each confirmed finding post ONE inline comment with
+               `mcp__github_inline_comment__create_inline_comment` (confirmed: true) on the changed line:
+               severity (blocking / non-blocking), failing scenario, evidence, concrete fix.
+               Maximum 10 inline comments; merge duplicates.
+            5. Finish with exactly ONE `gh pr comment` in Polish with sections:
+               ## Blokujące, ## Nieblokujące, ## Brakujące testy, ## Zgodność z PRD/ADR, ## Podsumowanie
+               Write "Brak" in empty sections. State what you could not verify.
+               Never claim tests passed: you do not run them.
+
+            Do not modify files, push, approve, request changes or merge. Never print secrets.
+          claude_args: |
+            --model ${{ vars.CLAUDE_REVIEW_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns ${{ vars.CLAUDE_REVIEW_MAX_TURNS || '30' }}
+            --max-budget-usd ${{ vars.CLAUDE_REVIEW_BUDGET_USD || '3' }}
+            --allowedTools "Read,Glob,Grep,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),mcp__github_inline_comment__create_inline_comment"
+            --disallowedTools "Edit,Write,NotebookEdit,WebFetch,WebSearch"
