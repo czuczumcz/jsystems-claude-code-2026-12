@@ -1,0 +1,8 @@
+{
+  "1": { "verdict": "qualifies", "affectedPurchaseFrom": "2025-10-01" },
+  "3": { "verdict": "excludes" },
+  "5": { "verdict": "excludes" },
+  "8": { "verdict": "excludes" },
+  "9": { "verdict": "qualifies", "affectedPurchaseTo": "2024-10-31" },
+  "10": { "verdict": "excludes" }
+}

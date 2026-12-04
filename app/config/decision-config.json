@@ -1,0 +1,15 @@
+{
+  "jev": { "model": "typesafe/jev-1.13" },
+  "thresholds": {
+    "known_issue_match": { "yesAt": 0.7, "noAt": 0.3 },
+    "user_caused_damage": { "yesAt": 0.7, "noAt": 0.3 },
+    "recommended_decision": { "minTop": 0.6 },
+    "next_step": { "minTop": 0.6 }
+  },
+  "thresholdsTunedOn": null,
+  "timeouts": { "imageMs": 20000, "jevMs": 10000, "agentMs": 30000, "chatMs": 60000 },
+  "retries": { "imageInvalid": 1, "agentInvalid": 1, "jevRateLimited": 2, "jevBackoffMs": [1000, 2000] },
+  "images": { "maxUploadBytes": 10485760, "maxSidePx": 1568, "maxModelBytes": 1048576 },
+  "agent": { "reasoningEffort": "medium" },
+  "analytics": { "maxRows": 200, "timeoutMs": 5000, "maxAttempts": 3 }
+}
