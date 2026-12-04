@@ -148,10 +148,10 @@ describe("POST /api/cases/{id}/chat validation", () => {
     expect(repo.getCaseView(id)!.analysisStatus).toBe("pending");
   });
 
-  it("the message trigger is a placeholder: 501 with an ApiError body (T16)", async () => {
+  it("the message trigger on a case that was never analysed → 409 ANALYSIS_NOT_FINISHED (T16)", async () => {
     const id = makeCase();
     const res = await call(id, { trigger: "message", messages: [] });
-    expect(res.status).toBe(501);
-    expect(ApiErrorSchema.parse(await res.json()).error.code).toBe("NOT_IMPLEMENTED");
+    expect(res.status).toBe(409);
+    expect(ApiErrorSchema.parse(await res.json()).error.code).toBe("ANALYSIS_NOT_FINISHED");
   });
 });

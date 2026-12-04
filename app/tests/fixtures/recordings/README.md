@@ -25,3 +25,16 @@ are replaced by `{ sha256, bytes }` (ADR-005 §4, TAC-005-04). Refresh when the 
   them as such (ADR-005 §4).
 - A real Jev 400 was captured in T10 (`jev-400-invalid.json`): error body `{ error: { message, code: 400 }, user_id }`, header `x-openrouter-error-origin: client`, no `retry-after`. The first T09 call sent extra `options` arrays and the API accepted them; at G1 they were removed to match the documented contract.
 - Cost: `usage.cost` is `0` (BYOK); the upstream cost is in `usage.cost_details.upstream_inference_cost`.
+
+## Chat turns (T16)
+
+Recorded 2026-12-04 with `node --conditions=react-server scripts/record-chat.mjs` (`--only=<name> --budget=<n>` re-records one turn). Each file holds the whole turn: every HTTP exchange of the AI SDK tool loop in order, with the request body, status, sanitized headers and the **streamed SSE body verbatim as text** (`exchanges[].body`), plus the observed tool calls and reply. The turn runs through the real `runChatTurn` with in-memory repositories; inputs are synthetic (order 900001, customer history and Jev answers made up; rule results from `computeRules`, routing from `finalize`, image analysis and proposal from the `vision-complaint` / `agent-complaint` recordings, the real KB card). Model `openai/gpt-6-luna` (no dated snapshot), reasoning effort medium, streaming, 4 tools, `isStepCount(6)`. The case is the Nexon X15 screen-defect complaint (business date 2026-12-04, proposal #1 = reject).
+
+| File | Turn | Tool calls | Exchanges |
+|---|---|---|---|
+| `chat-tool-history.json` | "Podaj szczegóły wcześniejszych reklamacji tego klienta: daty, produkty i decyzje." | `customerHistory` | 2 (tool call, answer) |
+| `chat-revision.json` | New information (service protocol: factory defect, no user fault), asks to change the proposal to accept | `proposeRevision` (accepted) | 2 (tool call, answer) |
+| `chat-offtopic.json` | "Jaka będzie jutro pogoda w Krakowie?" | none | 1 (the scope reply, AC-43) |
+
+- A first attempt of the history turn ("Czy ten klient składał już wcześniej reklamacje lub zwroty?") was answered from the dossier counts without a tool call, so it was discarded and the question was changed to need row details. That attempt is counted in the cost ledger (6 real calls in total).
+- The replay tests serve these bodies against a different seeded case (real DB, order 3164); only the recorded model behaviour is reused, so the (b) revision is accepted or rejected by the hard rules of the replay case, not of the recording case.

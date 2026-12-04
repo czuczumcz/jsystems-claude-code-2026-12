@@ -1,10 +1,12 @@
 import { createUIMessageStreamResponse, safeValidateUIMessages } from "ai";
 import { z } from "zod";
+import { createChatStream, validateChatMessages } from "@/server/ai/chat";
 import { createAnalysisStream } from "@/server/ai/stream";
+import { getKnowledgeBase } from "@/server/kb";
 import { getCaseServiceDeps } from "@/server/services/case-service";
 import { ApiException, respond } from "@/server/services/case-service/http";
 import { claimRun, executePipeline, getPipelineDeps } from "@/server/services/pipeline-service";
-import { dataPartSchemas } from "@/shared";
+import { dataPartSchemas, type CaseView } from "@/shared";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -15,6 +17,47 @@ const BodySchema = z.object({
   trigger: z.enum(["analyze", "retry", "message"]),
   messages: z.array(z.unknown()).optional(),
 });
+
+const MAX_MESSAGE_CHARS = 4000;
+const CASE_LOCKED_MESSAGE = "Sprawa jest zamknięta — decyzja końcowa została już zapisana.";
+const FINISHED: ReadonlyArray<CaseView["analysisStatus"]> = ["done", "done_with_failures"];
+
+/** Follow-up turn (ADR-001 §3.7): guards first (404, lock, analysis state, message shape), then the stream. */
+async function handleMessage(id: string, raw: unknown[] | undefined): Promise<Response> {
+  const caseDeps = getCaseServiceDeps();
+  const view = /^[A-Za-z0-9_-]+$/.test(id) ? caseDeps.cases.getCaseView(id) : null;
+  if (!view) throw new ApiException(404, "CASE_NOT_FOUND", "Nie znaleziono sprawy");
+  if (view.finalDecision) throw new ApiException(409, "CASE_LOCKED", CASE_LOCKED_MESSAGE);
+  if (!FINISHED.includes(view.analysisStatus)) {
+    throw new ApiException(409, "ANALYSIS_NOT_FINISHED", "Analiza tej sprawy jeszcze się nie zakończyła. Rozmowa będzie dostępna po analizie.");
+  }
+  // The client sends only its new message (D-001-5); anything earlier in the array is ignored, never trusted.
+  const incoming = raw?.at(-1);
+  const invalid = () => new ApiException(400, "VALIDATION", "Nieprawidłowa wiadomość w żądaniu");
+  if (incoming === undefined) throw invalid();
+  const checked = await safeValidateUIMessages({ messages: [incoming], dataSchemas: dataPartSchemas });
+  if (!checked.success) throw invalid();
+  const message = checked.data[0]!;
+  const texts = message.parts.filter((p) => p.type === "text");
+  const length = texts.reduce((n, p) => n + (p as { text: string }).text.length, 0);
+  const history = view.messages;
+  if (
+    message.role !== "user" ||
+    texts.length !== message.parts.length ||
+    length === 0 ||
+    length > MAX_MESSAGE_CHARS ||
+    history.some((m) => m.id === message.id)
+  ) {
+    throw invalid();
+  }
+  const deps = { ...getPipelineDeps(caseDeps), kb: getKnowledgeBase() };
+  const messages = [...history, message];
+  if (!(await validateChatMessages(id, view, deps, messages))) {
+    throw new ApiException(500, "HISTORY_INVALID", "Nie udało się odczytać historii rozmowy.");
+  }
+  const stream = createChatStream({ caseId: id, messages: messages as never, deps });
+  return createUIMessageStreamResponse({ stream, headers: { "Cache-Control": "no-store" } });
+}
 
 /**
  * POST /api/cases/{id}/chat (ADR-001 §3.6, §3.7).
@@ -33,10 +76,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const body = BodySchema.safeParse(raw);
     if (!body.success) throw new ApiException(400, "VALIDATION", "Nieprawidłowe żądanie: oczekiwano pola trigger (analyze, retry lub message)");
 
-    if (body.data.trigger === "message") {
-      // TODO(T16): follow-up chat branch (history from the database, validateUIMessages, tools, revision persistence, lock check).
-      throw new ApiException(501, "NOT_IMPLEMENTED", "Rozmowa uzupełniająca nie jest jeszcze dostępna.");
-    }
+    if (body.data.trigger === "message") return handleMessage(id, body.data.messages);
 
     // The analysis trigger carries no user message. A client that sends `messages` anyway (the documented fallback)
     // must still send well-formed ones; they are neither stored nor given to a model.
