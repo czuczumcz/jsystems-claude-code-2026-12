@@ -196,7 +196,15 @@ The client consumes the endpoints in ADR-000 §6. Rules:
 
 ## 6. Project Initialization (empty `app/` → working scaffold)
 
-Run in PowerShell 7 from the repository root. Verify every flag with `npx create-next-app@latest --help` before running (AGENTS.md: tool help first).
+Run in PowerShell 7 from the repository root. Verify every flag with `npx create-next-app@16 --help` before running (AGENTS.md: tool help first). The major is pinned to 16 (D-000-1); `@latest` could move to another major.
+
+**As executed (T01, 2026-12-04):** next 16.5.0, ai 7.1.0, @ai-sdk/react 4.0.195, @openrouter/ai-sdk-provider 3.1.0, zod 4.6.7. Deviations from the steps below:
+- `@types/node@^24` added (the generator's `^20` conflicts with vitest 5, which needs `^22 || >=24`; Node is 24).
+- `@playwright/cli` added as a dev dependency for manual QA (AGENTS.md).
+- The generator turned on `cacheComponents` and `partialPrefetching`. Both are **off**: with Cache Components, GET route handlers that read SQLite without runtime data would be prerendered at build time.
+- shadcn 4.24 `init` uses the `base-nova` style on `@base-ui/react` (not Radix), the `cn` package (shadcn-ui/cn) instead of `clsx` + `tailwind-merge`, and adds `shadcn` as a dependency. Accepted as the current vendor default.
+- AI Elements: the `ai-elements` CLI is deprecated and the patterns moved into shadcn/ui docs as copy-in code. Not installed in T01; the choice is made before T20.
+- `eslint-config-next@16.5.0` plugins declare peer `eslint ^9` while the generator installs eslint 10: npm prints peer warnings; lint and build pass.
 
 1. **Prepare the folder.** `app/` currently contains only `README.md`. create-next-app refuses a folder with conflicting files, so move `app/README.md` aside temporarily, run the generator, then merge the course checklist back into the generated `app/README.md`.
 2. **Generate:**
@@ -214,7 +222,7 @@ Run in PowerShell 7 from the repository root. Verify every flag with `npx create
 
    Then check that `npm ls ai @openrouter/ai-sdk-provider` shows AI SDK 7.x and provider 3.x.
 
-   **Dev dependencies:** `vitest`, `@vitest/coverage-v8`, `@testing-library/react`, `@testing-library/dom`, `jsdom`, `@playwright/test`. Install the AI SDK coding skill: `npx skills add vercel/ai`.
+   **Dev dependencies:** `vitest`, `@vitest/coverage-v8`, `@testing-library/react`, `@testing-library/dom`, `jsdom`, `@playwright/test`, `@playwright/cli`, `@types/node@^24`. Install the AI SDK coding skill: `npx skills add vercel/ai`.
 5. **shadcn/ui:**
    - `npx shadcn@latest init`;
    - add the primitives: button, input, textarea, label, select, toggle-group, radio-group, dialog, card, table, badge, progress, skeleton, alert, tooltip, sonner;
