@@ -55,7 +55,7 @@ if (!apiKey || apiKey.trim() === "") {
 const target = process.env.JEV_DECISIONS_URL?.trim() || "https://openrouter.ai/api/alpha/decisions";
 const model = process.env.JEV_MODEL?.trim() || "typesafe/jev-1.13";
 
-const { buildJevRequest } = await import(pathToFileURL(path.join(appDir, "src/server/jev/index.ts")).href);
+const { buildJevRequest } = await import(pathToFileURL(path.join(appDir, "src/server/jev/request.ts")).href);
 const { recordExchange } = await import(pathToFileURL(path.join(appDir, "src/server/testing/recorder/index.ts")).href);
 
 // Synthetic complaint: Nexon X15 battery, within warranty, no known issue documented. Dates are not sent (AC-25).

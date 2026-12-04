@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-12-04T11:41:28.723Z",
+  "target": "https://openrouter.ai/api/alpha/decisions",
+  "service": "OpenRouter Decisions API alpha",
+  "serviceVersion": null,
+  "model": null,
+  "request": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/alpha/decisions",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "model": "typesafe/jev-1.13",
+      "state": {
+        "case_type": "complaint",
+        "note": "synthetic invalid request for a 400 capture"
+      },
+      "questions": {}
+    }
+  },
+  "status": 400,
+  "headers": {
+    "access-control-allow-origin": "*",
+    "access-control-expose-headers": "WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray",
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "cf-ray": "a64a8ad0afd42d19-WAW",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "permissions-policy": "payment=(self \"https://checkout.stripe.com\" \"https://connect-js.stripe.com\" \"https://js.stripe.com\" \"https://*.js.stripe.com\" \"https://hooks.stripe.com\")",
+    "referrer-policy": "no-referrer, strict-origin-when-cross-origin",
+    "server": "cloudflare",
+    "transfer-encoding": "chunked",
+    "x-content-type-options": "nosniff",
+    "x-openrouter-error-origin": "client"
+  },
+  "body": {
+    "error": {
+      "message": "[\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"questions\"\n    ],\n    \"message\": \"At least one question is required\"\n  }\n]",
+      "code": 400
+    },
+    "user_id": "user_REDACTED"
+  },
+  "latencyMs": 350,
+  "costUsd": null
+}

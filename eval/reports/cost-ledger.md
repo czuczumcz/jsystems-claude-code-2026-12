@@ -6,3 +6,4 @@ Real API usage during development, evaluation and recording.
 |---|---|---|---|---|---|---|
 | 2026-12-04 | T09 | OpenRouter Decisions API alpha | typesafe/jev-1.13-20260917 | 1 | 0.000047 | `usage.cost` = 0 (BYOK); upstream inference cost 0.000047376. 1128 in / 129 out tokens, 535 ms. Recording `jev-complaint-ok` |
 | 2026-12-04 | G1 | OpenRouter Decisions API alpha | typesafe/jev-1.13-20260917 | 1 | 0.000047 | Re-record after removing the undocumented `options` array (choice options = `criteria` keys). `usage.cost` = 0 (BYOK); upstream 0.000047376. Replaces `jev-complaint-ok` |
+| 2026-12-04 | T10 | OpenRouter Decisions API alpha | typesafe/jev-1.13 (request model; none returned) | 1 | 0 | Deliberately invalid request (empty `questions`) for the 400 capture; rejected with HTTP 400 before inference, no usage reported. Recording `jev-400-invalid` |
