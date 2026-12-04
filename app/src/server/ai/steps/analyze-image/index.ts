@@ -49,8 +49,8 @@ export class ImageAnalysisFailedError extends Error {
 const PROMPT_FILES: Record<CaseType, string> = { complaint: "image-complaint.md", return: "image-return.md" };
 
 export async function loadImagePrompt(caseType: CaseType, promptsDir?: string): Promise<{ text: string; version: string }> {
-  const dir = promptsDir ?? path.join(process.cwd(), "prompts");
-  const text = await readFile(path.join(dir, PROMPT_FILES[caseType]), "utf8");
+  const dir = promptsDir ?? path.join(/* turbopackIgnore: true */ process.cwd(), "prompts");
+  const text = await readFile(/* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ dir, PROMPT_FILES[caseType]), "utf8");
   return { text, version: createHash("sha256").update(text).digest("hex").slice(0, 12) };
 }
 

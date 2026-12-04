@@ -15,8 +15,8 @@ const FRONT_MATTER = /^---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n/;
 const stripFrontMatter = (markdown: string): string => markdown.replace(FRONT_MATTER, "");
 
 export async function loadAgentPrompt(caseType: CaseType, promptsDir?: string): Promise<{ text: string; version: string }> {
-  const dir = promptsDir ?? path.join(process.cwd(), "prompts");
-  const raw = await readFile(path.join(dir, PROMPT_FILES[caseType]), "utf8");
+  const dir = promptsDir ?? path.join(/* turbopackIgnore: true */ process.cwd(), "prompts");
+  const raw = await readFile(/* turbopackIgnore: true */ path.join(/* turbopackIgnore: true */ dir, PROMPT_FILES[caseType]), "utf8");
   return { text: stripFrontMatter(raw).trim(), version: createHash("sha256").update(raw).digest("hex").slice(0, 12) };
 }
 

@@ -74,7 +74,7 @@ export interface BuildJevRequestInput {
   questionsFile?: string;
 }
 
-const DEFAULT_QUESTIONS_FILE = () => path.join(process.cwd(), "prompts", "jev-questions.json");
+const DEFAULT_QUESTIONS_FILE = () => path.join(/* turbopackIgnore: true */ process.cwd(), "prompts", "jev-questions.json");
 const cache = new Map<string, JevQuestionsFile>();
 
 /** Loads and validates the questions file; `version` is stored with the jev step. */
