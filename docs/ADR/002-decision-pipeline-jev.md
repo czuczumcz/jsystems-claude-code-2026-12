@@ -178,7 +178,7 @@ The same `finalize` validates chat revisions (`proposeRevision`, ADR-001 §5). A
   - `ID w bazie` (product ID);
   - category;
   - sections "Specyfikacja", "Gwarancja i zwroty" and "Znane problemy".
-- `knownIssueListed` = the "Znane problemy" section exists and its text does not start with "Brak znanych wad seryjnych". The full section text is kept either way. For example, Nexon Tab S8's "rysik sprzedawany osobno" matters for completeness in returns.
+- `knownIssueListed` = the "Znane problemy" section exists and its text does not start with "Brak znanych wad seryjnych" and does not state that the product "NIE jest objety" a problem (Nexon X15 Creator, found in T05). The full section text is kept either way. For example, Nexon Tab S8's "rysik sprzedawany osobno" matters for completeness in returns.
 - **Card lookup:** by product ID. When there is no order, the form model name is normalized (lower case, diacritics folded, whitespace collapsed) and matched exactly against product names in `lab.db`. If no product matches, there is no card and no product ID.
 - **Case card injection:** the full text of the one matching card (~1–2 KB) goes into the agent prompt. The "Znane problemy" text goes into the Jev state.
 - **`searchProductCards` tool:** in-memory keyword search over section chunks (12 cards × 3 sections). Text is normalized (lower case, Polish diacritics folded, because the cards are written without diacritics while users type with them). Sections are scored by matched query terms, with a bonus for the requested product ID. The top 3 are returned.
