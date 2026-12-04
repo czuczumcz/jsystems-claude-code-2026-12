@@ -36,3 +36,7 @@ playwright/.cache/
 **/target/
 *.class
 /.idea
+
+# Local application data (SQLite files, uploads) and E2E data
+app/data/
+app/data-e2e/

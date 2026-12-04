@@ -186,6 +186,7 @@ Secrets and machine-specific values go in env. Tunable decision parameters go in
 | `DATA_DIR` | Folder for `lab.db`, `app.db`, `uploads/` | No (default `./data`) | `./data` |
 | `KB_DIR` | Product cards folder | No (default repo path) | `../course-materials/exercise-data/kb` |
 | `POLICIES_DIR` | Policy documents folder | No (default repo path) | `../docs/policies` |
+| `ENABLE_ANALYTICS` | Shows the Phase 2 analytics navigation and routes (plan C-17) | No (default `false`) | `false` |
 
 `openai/gpt-6-luna` was checked on OpenRouter on 2026-12-03. It takes image input, and its endpoints support `tools`, `structured_outputs`, `response_format` and `reasoning`. No variable is prefixed `NEXT_PUBLIC_`, and every module that reads `OPENROUTER_API_KEY` imports `server-only` (AC-59).
 

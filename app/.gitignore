@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# env template is committed
+!.env.example
+
+# application data
+/data/
+/data-e2e/
+/coverage/
+/playwright-report/
+/test-results/

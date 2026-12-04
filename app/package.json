@@ -6,7 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:seed": "node scripts/db-seed.mjs",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:setup": "npm run db:seed && npm run db:migrate",
+    "db:reset": "node scripts/db-reset.mjs",
+    "db:explain": "node scripts/db-explain.mjs",
+    "record": "node scripts/record.mjs",
+    "eval": "node scripts/eval.mjs",
+    "eval:tune": "node scripts/eval-tune.mjs"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.195",
